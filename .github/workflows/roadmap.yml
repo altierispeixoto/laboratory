@@ -1,0 +1,109 @@
+name: roadmap-2027
+
+# CPU-only CI for ML Roadmap 2027. Runs only for projects whose files changed;
+# a labkit change re-tests every build because they all depend on it.
+on:
+  pull_request:
+    paths:
+      - "roadmap-2027/**"
+      - ".github/workflows/roadmap.yml"
+      - ".pre-commit-config.yaml"
+  push:
+    branches: [main]
+    paths:
+      - "roadmap-2027/**"
+      - ".github/workflows/roadmap.yml"
+      - ".pre-commit-config.yaml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: roadmap-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  UV_VERSION: "0.5.5"
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      projects: ${{ steps.filter.outputs.changes }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            labkit: &shared
+              - "roadmap-2027/labkit/**"
+              - "roadmap-2027/ruff.toml"
+              - ".github/workflows/roadmap.yml"
+            q1-text2sql:
+              - *shared
+              - "roadmap-2027/q1-text2sql/**"
+            q2-imu-har:
+              - *shared
+              - "roadmap-2027/q2-imu-har/**"
+            q3-vlm-labels:
+              - *shared
+              - "roadmap-2027/q3-vlm-labels/**"
+            q4-edge-serving:
+              - *shared
+              - "roadmap-2027/q4-edge-serving/**"
+            capstone-sensor-agent:
+              - *shared
+              - "roadmap-2027/capstone-sensor-agent/**"
+
+  test:
+    needs: changes
+    if: ${{ needs.changes.outputs.projects != '[]' && needs.changes.outputs.projects != '' }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project: ${{ fromJSON(needs.changes.outputs.projects) }}
+    defaults:
+      run:
+        working-directory: roadmap-2027/${{ matrix.project }}
+    env:
+      LAB_DATA: ${{ github.workspace }}/roadmap-2027/data
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+          enable-cache: true
+          cache-dependency-glob: roadmap-2027/${{ matrix.project }}/uv.lock
+      - name: Install (locked)
+        run: uv sync --locked
+      - name: Ruff lint
+        run: uv run --locked ruff check .
+      - name: Ruff format
+        run: uv run --locked ruff format --check .
+      - name: Pytest
+        run: uv run --locked pytest
+      - name: labkit smoke eval
+        if: ${{ matrix.project == 'labkit' }}
+        run: uv run --locked labkit-smoke --out "$RUNNER_TEMP/labkit-smoke"
+
+  pre-commit:
+    if: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v5
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: pre-commit on changed files
+        run: >
+          uvx pre-commit run --show-diff-on-failure
+          --from-ref "${{ github.event.pull_request.base.sha }}"
+          --to-ref "${{ github.event.pull_request.head.sha }}"

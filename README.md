@@ -56,6 +56,9 @@ Complex models and cutting-edge techniques:
 - 🧬 Genetic Algorithms
 - 📊 Advanced Clustering
 
+### 🗺️ ML Roadmap 2027
+A year-long, eval-first study plan in [`roadmap-2027/`](roadmap-2027/): text-to-SQL agent, IMU activity recognition, VLM labels for IMU, and edge serving. Each build has its own pinned uv environment, CI, design doc and model card.
+
 ## 🗂️ Project Structure
 
 ```

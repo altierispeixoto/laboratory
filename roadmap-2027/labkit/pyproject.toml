@@ -1,0 +1,29 @@
+[project]
+name = "labkit"
+version = "0.1.0"
+description = "Shared evaluation harness and data utilities for ML Roadmap 2027 builds."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[project.optional-dependencies]
+# Local MLflow tracking; install with `uv sync --extra mlflow` in a build that wants it.
+mlflow = ["mlflow>=3.1"]
+
+[project.scripts]
+labkit-smoke = "labkit.smoke:main"
+
+[dependency-groups]
+dev = ["pytest>=8.3", "ruff>=0.8"]
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/labkit"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

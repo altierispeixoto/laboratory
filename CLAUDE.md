@@ -27,6 +27,7 @@ This is an educational ML/data science lab with four main areas:
   - Module 2: Advanced Architectures (custom, vision, NLP)
   - Module 3: Optimization
   - Module 4: Preparing Models for Deployment (MLflow, ONNX, quantization, pruning)
+- **`roadmap-2027/`** — ML Roadmap 2027 builds. Unlike the legacy folders, each build (`q1-text2sql`, `q2-imu-har`, `q3-vlm-labels`, `q4-edge-serving`, `capstone-sensor-agent`) is its own uv project with its own `uv.lock` and depends on the shared `roadmap-2027/labkit` package (eval harness, metrics, run metadata, subject-wise splits) as an editable path dependency. Work inside the build folder: `uv sync --locked`, `make test`, `make eval`. Data lives under `$LAB_DATA` and never in git (public repo). Hardware is an RTX 2060 (sm_75): fp16 only, no bf16, no FlashAttention-2.
 
 ## Tech Stack
 

@@ -20,10 +20,11 @@ def _(mo):
         r"""
         # Math for ML, M3: probability
 
-        **Self-test (skip the lesson if all three are easy):**
+        **Self-test (skip the lesson if all four are easy):**
         1. $X$ and $Y$ are independent with variance 1. What is $\mathrm{Var}(X+Y)$? And $\mathrm{Var}(XY)$ if both also have mean 0?
         2. You flip a coin 10 times and see 7 heads. What value of $P(\text{heads})$ maximises the likelihood?
         3. An untrained language model spreads probability evenly over a 50,000-token vocabulary. What is its cross-entropy loss in nats?
+        4. A model says $p=0.8$. What are the odds and the log-odds?
 
         ## 1. Expectation and variance
         $\mathbb{E}[X]$ is the long-run average; $\mathrm{Var}(X)=\mathbb{E}[(X-\mathbb{E}X)^2]$ is the spread.
@@ -147,7 +148,60 @@ def _(mo, np):
 def _(mo):
     mo.md(
         r"""
-        ## 3. The Gaussian, briefly
+        ## 3. Odds and log-odds: what a logit really is
+        **Odds** rewrite a probability as a ratio: $\text{odds}=p/(1-p)$. $p=0.8$ is odds of 4 (4 to 1).
+        **Log-odds** take the log: $\text{logit}(p)=\log\frac{p}{1-p}$, which maps $(0,1)$ onto the whole real line.
+        Its inverse is the sigmoid: $p=\sigma(z)=1/(1+e^{-z})$. So when a binary classifier outputs a "logit" $z$,
+        it literally outputs log-odds, and the sigmoid turns them into a probability.
+
+        **Why models like log-odds.** Evidence adds in log-odds space. Bayes' rule in odds form is
+        $$\underbrace{\log\tfrac{P(y=1\mid x)}{P(y=0\mid x)}}_{\text{posterior log-odds}}=\underbrace{\log\tfrac{P(y=1)}{P(y=0)}}_{\text{prior log-odds}}+\underbrace{\log\tfrac{P(x\mid y=1)}{P(x\mid y=0)}}_{\text{log likelihood ratio}} .$$
+        Each independent piece of evidence adds its own term. That's why logistic regression, $z=w^\top x+b$, is linear
+        in log-odds: every feature adds or subtracts evidence. EE bridge: log-odds are to probabilities what decibels are
+        to power ratios. Multiplying ratios becomes adding logs, and the bias $b$ plays the role of the prior.
+
+        **Softmax logits are log-odds too.** For $p=\mathrm{softmax}(z)$, $\;z_i-z_j=\log(p_i/p_j)$: the difference of
+        two logits is the log-odds between those two classes. Only differences matter, which is why adding a constant to
+        every logit changes nothing (lesson 0's check question 2).
+        """
+    )
+    return
+
+
+@app.cell
+def _(mo):
+    logodds = mo.ui.slider(-6.0, 6.0, step=0.1, value=1.4, label="log-odds z")
+    logodds
+    return (logodds,)
+
+
+@app.cell
+def _(alt, logodds, mo, np, pd):
+    _z = np.linspace(-6, 6, 241)
+    _curve = pd.DataFrame({"log-odds z": _z, "p = sigmoid(z)": 1 / (1 + np.exp(-_z))})
+    _p = 1 / (1 + np.exp(-logodds.value))
+    _pt = pd.DataFrame({"log-odds z": [logodds.value], "p = sigmoid(z)": [_p]})
+    _chart = alt.Chart(_curve, title="Sigmoid maps log-odds to probability").mark_line().encode(
+        x="log-odds z:Q",
+        y="p = sigmoid(z):Q",
+    ) + alt.Chart(_pt).mark_point(size=120, color="red", filled=True).encode(x="log-odds z:Q", y="p = sigmoid(z):Q")
+    mo.vstack(
+        [
+            _chart,
+            mo.md(
+                f"z = **{logodds.value:.1f}** → odds = e^z = **{np.exp(logodds.value):.2f}** → p = **{_p:.3f}**. "
+                "Near p = 0.5 a unit of log-odds moves p a lot; near 0 or 1 it barely moves it."
+            ),
+        ]
+    )
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(
+        r"""
+        ## 4. The Gaussian, briefly
         $\mathcal{N}(\mu,\sigma^2)$ shows up for two reasons: sums of many independent pieces tend toward it
         (central limit theorem, which is why $q\cdot k$ looks Gaussian above), and minimising squared error is MLE
         under Gaussian noise. Weight initialisation draws from it with a carefully chosen $\sigma$ so activations keep
@@ -162,6 +216,7 @@ def _(mo):
         1. Each of $d$ terms $q_tk_t$ has variance 1 only if $q_t$ and $k_t$ have variance 1. If instead each has variance $s^2$, what is $\mathrm{Var}(q\cdot k)$, and what should we divide by?
         2. Why does maximising the log-likelihood give the same $\theta$ as maximising the likelihood?
         3. Your GPT's first logged loss is 4.2 with a 50,257-token vocabulary. Is that good news? What would you check?
+        4. A fraud classifier trained on balanced data (50% fraud) outputs logit 2.2 for a transaction. In production the base rate is 10% fraud. Using Bayes in log-odds form, what logit should you use instead, and what probability is that? (Hint: $\log 9\approx2.2$.)
         """
     )
     return

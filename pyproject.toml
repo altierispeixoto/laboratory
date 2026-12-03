@@ -44,8 +44,10 @@ dependencies = [
     "onnx-tf>=1.6.0",
 ]
 
-[tool.setuptools]
-packages = ["advanced", "foundations", "projects", "miscelaneous"]
+# The root project is a notebook environment, not an installable package.
+# (The old [tool.setuptools] packages list named folders that no longer exist.)
+[tool.uv]
+package = false
 
 [dependency-groups]
 dev = ["ipykernel>=6.30.1"]

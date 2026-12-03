@@ -10,6 +10,8 @@ This is a year-long, eval-first ML study plan. It lives next to the older lab fo
 | Q4 | vLLM AWQ serving, plus int8 on a microcontroller | [`q4-edge-serving/`](q4-edge-serving/) | not started |
 | Capstone | An agent over sensor event logs | [`capstone-sensor-agent/`](capstone-sensor-agent/) | not started |
 
+Before and alongside the builds, the [`foundations/`](foundations/) lessons cover the theory, one Markdown write-up and marimo notebook per topic.
+
 The progress log is in [`LOG.md`](LOG.md), with one dated entry per working session.
 
 ## Every build ships
@@ -25,6 +27,7 @@ roadmap-2027/
   README.md  LOG.md  templates/
   labkit/        shared eval harness, metrics registry, run metadata, subject-wise splits
   q1-text2sql/ q2-imu-har/ q3-vlm-labels/ q4-edge-serving/ capstone-sensor-agent/
+  foundations/   lessons (Markdown + marimo notebooks) and STAYING_ON_TRACK.md
   data/          gitignored; default for $LAB_DATA
   runs/ mlruns/  gitignored; eval outputs and local MLflow store
 ```

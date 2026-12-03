@@ -1,0 +1,19 @@
+[project]
+name = "01-text2sql-agent"
+version = "0.0.0"
+description = "ML Roadmap 2027 Block 1: Eval-first text-to-SQL MCP agent on BIRD; QLoRA SFT of a ~0.5-1.5B model, GRPO stretch."
+requires-python = ">=3.12,<3.13"
+dependencies = ["labkit"]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+labkit = { path = "../labkit", editable = true }
+
+[dependency-groups]
+dev = ["pytest>=8.3", "ruff>=0.8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

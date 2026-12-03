@@ -42,21 +42,21 @@ jobs:
               - "roadmap-2027/labkit/**"
               - "roadmap-2027/ruff.toml"
               - ".github/workflows/roadmap.yml"
-            q1-text2sql:
+            01-text2sql-agent:
               - *shared
-              - "roadmap-2027/q1-text2sql/**"
-            q2-imu-har:
+              - "roadmap-2027/01-text2sql-agent/**"
+            02-imu-har:
               - *shared
-              - "roadmap-2027/q2-imu-har/**"
-            q3-vlm-labels:
+              - "roadmap-2027/02-imu-har/**"
+            03-vlm-labels:
               - *shared
-              - "roadmap-2027/q3-vlm-labels/**"
-            q4-edge-serving:
+              - "roadmap-2027/03-vlm-labels/**"
+            04-edge-serving:
               - *shared
-              - "roadmap-2027/q4-edge-serving/**"
-            capstone-sensor-agent:
+              - "roadmap-2027/04-edge-serving/**"
+            05-capstone-sensor-agent:
               - *shared
-              - "roadmap-2027/capstone-sensor-agent/**"
+              - "roadmap-2027/05-capstone-sensor-agent/**"
 
   test:
     needs: changes

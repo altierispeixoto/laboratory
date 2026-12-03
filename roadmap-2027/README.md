@@ -1,16 +1,19 @@
 # ML Roadmap 2027
 
-This is a year-long, eval-first ML study plan. It lives next to the older lab folders in this repo and does not depend on them.
+This is an eval-first ML study plan for 2027, organised in scope-based blocks rather than calendar quarters. It lives next to the older lab folders in this repo and does not depend on them.
 
-| Quarter | Build | Folder | Status |
-|---|---|---|---|
-| Q1 | Eval-first text-to-SQL MCP agent on BIRD; QLoRA SFT of a ~0.5–1.5B model (GRPO as a stretch goal) | [`q1-text2sql/`](q1-text2sql/) | not started |
-| Q2 | IMU activity recognition: Capture-24 self-supervised pretraining, UCI HAR, PAMAP2, time-series foundation models, leave-one-subject-out | [`q2-imu-har/`](q2-imu-har/) | not started |
-| Q3 | Video/VLM labels for IMU models on MMAct | [`q3-vlm-labels/`](q3-vlm-labels/) | not started |
-| Q4 | vLLM AWQ serving, plus int8 on a microcontroller | [`q4-edge-serving/`](q4-edge-serving/) | not started |
-| Capstone | An agent over sensor event logs | [`capstone-sensor-agent/`](capstone-sensor-agent/) | not started |
+| Block | Deliverable | Folder | Target date | Status |
+|---|---|---|---|---|
+| 0 | Foundations: math recap M1–M4, lessons 0–2, micrograd, and your own small GPT trained on the RTX 2060 | [`00-foundations/`](00-foundations/) | 2027-01-31 | in progress |
+| 1 | Eval-first text-to-SQL MCP agent on BIRD; QLoRA SFT of a ~0.5–1.5B model (GRPO as a stretch goal) | [`01-text2sql-agent/`](01-text2sql-agent/) | 2027-03-31 | not started |
+| 2 | IMU activity recognition: Capture-24 self-supervised pretraining, UCI HAR, PAMAP2, time-series foundation models, leave-one-subject-out, plus a state space model (S4, Mamba) comparison on long windows | [`02-imu-har/`](02-imu-har/) | 2027-06-30 | not started |
+| 3 | Video/VLM labels for IMU models on MMAct | [`03-vlm-labels/`](03-vlm-labels/) | 2027-09-30 | not started |
+| 4 | Efficient serving and edge: vLLM AWQ serving, plus int8 on a microcontroller | [`04-edge-serving/`](04-edge-serving/) | 2027-11-15 | not started |
+| 5 | Capstone: an agent over sensor event logs | [`05-capstone-sensor-agent/`](05-capstone-sensor-agent/) | 2027-12-15 | not started |
 
-Before and alongside the builds, the [`foundations/`](foundations/) lessons cover the theory, one Markdown write-up and marimo notebook per topic.
+Target dates move when a block finishes early or late; the next block starts as soon as the previous one is done.
+
+**On the radar** (not scheduled): temporal GNNs, KANs, and vision-language-action models.
 
 The progress log is in [`LOG.md`](LOG.md), with one dated entry per working session.
 
@@ -25,9 +28,9 @@ The progress log is in [`LOG.md`](LOG.md), with one dated entry per working sess
 ```
 roadmap-2027/
   README.md  LOG.md  templates/
+  00-foundations/  lessons (Markdown + marimo notebooks), PREREQUISITES, MATH_RECAP, STAYING_ON_TRACK
   labkit/        shared eval harness, metrics registry, run metadata, subject-wise splits
-  q1-text2sql/ q2-imu-har/ q3-vlm-labels/ q4-edge-serving/ capstone-sensor-agent/
-  foundations/   lessons (Markdown + marimo notebooks) and STAYING_ON_TRACK.md
+  01-text2sql-agent/ 02-imu-har/ 03-vlm-labels/ 04-edge-serving/ 05-capstone-sensor-agent/
   data/          gitignored; default for $LAB_DATA
   runs/ mlruns/  gitignored; eval outputs and local MLflow store
 ```
@@ -35,7 +38,7 @@ roadmap-2027/
 ## Getting started
 ```bash
 cd roadmap-2027/labkit && uv sync --locked && make test smoke
-cd ../q1-text2sql && uv sync --locked && make test
+cd ../01-text2sql-agent && uv sync --locked && make test
 export LAB_DATA=~/data/roadmap-2027   # optional; otherwise roadmap-2027/data/ is used
 ```
 

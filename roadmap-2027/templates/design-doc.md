@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Owner** | Alt |
-| **Quarter / build** | Q? / `<folder>` |
+| **Block / build** | Block ? / `<folder>` |
 | **Status** | draft / in progress / done |
 | **Last updated** | YYYY-MM-DD |
 

@@ -1,5 +1,7 @@
 # Foundations
 
+**[Start here: what to know before the attention head](PREREQUISITES.md)**
+
 Short lessons that build the theory behind the roadmap builds. Each lesson is a marimo notebook with Altair charts, and some also have a Markdown write-up. Work through them in order.
 
 | # | Lesson | Notebook |

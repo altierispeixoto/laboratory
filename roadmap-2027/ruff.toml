@@ -1,0 +1,9 @@
+# Shared ruff config for every roadmap-2027 project (ruff finds it from subfolders).
+line-length = 120
+target-version = "py312"
+
+[lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+
+[lint.isort]
+known-first-party = ["labkit"]

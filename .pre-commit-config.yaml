@@ -1,0 +1,33 @@
+# Install with: uvx pre-commit install
+# Code hooks are scoped to roadmap-2027/ so the legacy folders are never reformatted.
+# check-added-large-files only looks at newly added files, so existing legacy
+# binaries do not fail it; it stops new ones (data/weights) entering this public repo.
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: check-added-large-files
+        args: ["--maxkb=500"]
+      - id: check-merge-conflict
+      - id: check-yaml
+        files: ^(roadmap-2027/|\.github/|\.pre-commit-config\.yaml$)
+      - id: check-toml
+        files: ^roadmap-2027/
+      - id: end-of-file-fixer
+        files: ^roadmap-2027/
+      - id: trailing-whitespace
+        files: ^roadmap-2027/
+        exclude: \.md$
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.8.6
+    hooks:
+      - id: ruff
+        args: [--fix]
+        files: ^roadmap-2027/
+      - id: ruff-format
+        files: ^roadmap-2027/
+  - repo: https://github.com/kynan/nbstripout
+    rev: 0.8.1
+    hooks:
+      - id: nbstripout
+        files: ^roadmap-2027/

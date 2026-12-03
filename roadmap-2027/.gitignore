@@ -1,0 +1,20 @@
+# Data, weights and run outputs never go in git (public repo).
+data/
+runs/
+mlruns/
+mlartifacts/
+outputs/
+checkpoints/
+adapters/
+wandb/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.gguf
+*.tflite
+.env
+.pytest_cache/
+.ruff_cache/

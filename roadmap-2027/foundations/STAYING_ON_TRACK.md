@@ -16,4 +16,4 @@ The biggest risk for this plan isn't difficulty. It's evenings after work, and w
 
 **8. Treat slipping as a signal to cut scope.** If two weeks slip, we cut the stretch goal. We don't add hours or guilt. The plan has buffer weeks 11 and 12 for this.
 
-**9. Me as accountability.** I can check in once a week. On Sunday evening I'd ask what you built and what's blocked, flag anything that's slipping, and give you the first action for your next session. Once a month I'd review the log with you. Without a check-in, nothing prompts me to notice a quiet week. Your answer to the question below decides whether I set it up.
+**9. Me as accountability.** I can check in once a week. On Sunday evening I'd ask what you built and what's blocked, flag anything that's slipping, and give you the first action for your next session. Once a month I'd review the log with you. Without a check-in, nothing prompts me to notice a quiet week. Whether I set it up is your call: answer on the "Weekly study check-in" item in Orca.

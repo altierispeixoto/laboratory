@@ -76,14 +76,14 @@ def _(np):
 def _(mo, np, numerical_jacobian, softmax, softmax_jacobian):
     _z = np.array([2.0, 1.0, 0.5, 0.0, -1.0, -2.0])
     _err = np.abs(softmax_jacobian(_z) - numerical_jacobian(softmax, _z)).max()
-    mo.md(f"Max |analytic − finite difference| over the 6×6 Jacobian: **{_err:.1e}** (the formula is right).")  # noqa: RUF001
+    mo.md(f"Max |analytic − finite difference| over the 6×6 Jacobian: **{_err:.1e}** (the formula is right).")
     return
 
 
 @app.cell
 def _(mo):
     temperature = mo.ui.slider(0.1, 5.0, step=0.1, value=1.0, label="logit scale (multiplies the logits)")
-    temperature  # noqa: B018 (marimo displays the last expression)
+    temperature
     return (temperature,)
 
 
@@ -149,7 +149,7 @@ def _(mo):
           $H=0.23$, so $e^{0.23}\approx1.3$ keys: almost one-hot.
         - **Coming next:** language models are trained by minimising **cross-entropy**,
           $-\sum_i y_i\log p_i$, between the true next token $y$ and the predicted $p$. Same idea, two distributions.
-        """  # noqa: E501
+        """
     )
     return
 

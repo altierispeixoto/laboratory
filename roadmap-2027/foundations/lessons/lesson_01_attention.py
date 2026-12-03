@@ -70,7 +70,7 @@ def _(causal_attention, entropy, np, pd, rng):
                 }
             )
     entropy_df = pd.DataFrame(_recs)
-    entropy_df  # noqa: B018 (marimo displays the last expression)
+    entropy_df
     return (entropy_df,)
 
 
@@ -100,7 +100,7 @@ def _(jac_norm, np, pd, rng, softmax):
             }
         )
     jac_df = pd.DataFrame(_recs)
-    jac_df  # noqa: B018 (marimo displays the last expression)
+    jac_df
     return (jac_df,)
 
 
@@ -124,7 +124,7 @@ def _(mo):
     _per_tok = 2 * _L * _H * _dh * _b
     mo.md(
         f"**KV cache**, GPT-2 small in fp16: {_per_tok / 1024:.0f} KiB per token; "
-        f"4096 tokens × batch 8 = {_per_tok * 4096 * 8 / 2**30:.2f} GiB of your 6 GB."  # noqa: RUF001
+        f"4096 tokens × batch 8 = {_per_tok * 4096 * 8 / 2**30:.2f} GiB of your 6 GB."
     )
     return
 

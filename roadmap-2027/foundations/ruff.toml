@@ -1,0 +1,7 @@
+# Foundations lessons are marimo notebooks: inherit the shared roadmap config and relax
+# the rules that fight marimo's style (prose-heavy Markdown cells, math glyphs such as
+# × and −, and bare expressions that marimo displays as cell output).
+extend = "../ruff.toml"
+
+[lint.per-file-ignores]
+"lessons/*.py" = ["E501", "RUF001", "B018"]

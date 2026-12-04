@@ -1,8 +1,9 @@
 # Task runner for this repo. Install `just`, then run `just` from anywhere in the repo to list recipes.
-# Recipes run from the repo root; `just nb` resolves paths from the directory you called it in.
+# Notebooks open in the pinned 00-foundations environment (its uv.lock), never a throwaway one.
 
 lessons_dir := "roadmap-2027/00-foundations/lessons"
-marimo := "uvx --with numpy --with pandas --with altair marimo"
+foundations := justfile_directory() / "roadmap-2027/00-foundations"
+marimo := "uv run --locked --project " + quote(foundations) + " marimo"
 
 # List the available recipes
 default:
@@ -25,8 +26,8 @@ lesson name:
 lessons:
     {{ marimo }} edit --watch {{ lessons_dir }}
 
-# Open any marimo notebook in the repo with --watch, e.g. `just nb path/to/notebook.py`
-nb path:
+# Open any marimo notebook with --watch, using the 00-foundations environment by default
+nb path project=foundations:
     #!/usr/bin/env bash
     set -euo pipefail
     cd {{ quote(invocation_directory()) }}
@@ -34,4 +35,4 @@ nb path:
         echo "error: notebook not found: {{ path }}" >&2
         exit 1
     fi
-    exec {{ marimo }} edit --watch {{ quote(path) }}
+    exec uv run --locked --project {{ quote(project) }} marimo edit --watch {{ quote(path) }}

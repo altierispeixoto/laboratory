@@ -24,6 +24,8 @@ A targeted recap of the math ML actually uses. See [`MATH_RECAP.md`](MATH_RECAP.
 See [`STAYING_ON_TRACK.md`](STAYING_ON_TRACK.md) for how to keep the study habit going.
 
 ## Opening a notebook
+This folder is a uv project like the other builds. `pyproject.toml` and `uv.lock` pin marimo, numpy, pandas and altair, so every lesson opens in the same locked environment. Set it up once with `cd roadmap-2027/00-foundations && uv sync --locked`. The `just` recipes below also create it on first use.
+
 The repo-root [`justfile`](../../justfile) opens notebooks in marimo with `--watch`, so edits saved in another editor reload in the browser. Run it from anywhere in the repo:
 
 | Command | What it does |
@@ -31,12 +33,12 @@ The repo-root [`justfile`](../../justfile) opens notebooks in marimo with `--wat
 | `just` | List the recipes |
 | `just lesson <name>` | Open one lesson, e.g. `just lesson lesson_01_attention` (the `.py` is optional). An unknown name prints the available lessons. |
 | `just lessons` | Open the whole `lessons/` folder and pick a notebook from marimo's file browser |
-| `just nb <path>` | Open any marimo notebook in the repo; the path is relative to where you run it |
+| `just nb <path> [project]` | Open any marimo notebook. The path is relative to where you run it. The 00-foundations environment is used by default; pass another uv project folder as `project` to use its environment instead. |
 
-Without `just`, run the same command directly from the repo root:
+Without `just`, from the repo root:
 
 ```bash
-uvx --with numpy --with pandas --with altair marimo edit --watch roadmap-2027/00-foundations/lessons/lesson_01_attention.py
+uv run --locked --project roadmap-2027/00-foundations marimo edit --watch roadmap-2027/00-foundations/lessons/lesson_01_attention.py
 ```
 
-Notebooks also run as plain scripts, for example `uv run --no-project --with numpy --with pandas --with altair --with marimo python roadmap-2027/00-foundations/lessons/lesson_01_attention.py`.
+`make test` runs every lesson notebook as a plain script, and CI does the same, so a broken lesson fails the build.

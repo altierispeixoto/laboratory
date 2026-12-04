@@ -42,6 +42,10 @@ jobs:
               - "roadmap-2027/labkit/**"
               - "roadmap-2027/ruff.toml"
               - ".github/workflows/roadmap.yml"
+            00-foundations:
+              - "roadmap-2027/ruff.toml"
+              - ".github/workflows/roadmap.yml"
+              - "roadmap-2027/00-foundations/**"
             01-text2sql-agent:
               - *shared
               - "roadmap-2027/01-text2sql-agent/**"
@@ -85,7 +89,7 @@ jobs:
         run: uv run --locked ruff check .
       - name: Ruff format
         run: uv run --locked ruff format --check .
-      - name: Pytest
+      - name: Pytest (00-foundations runs every lesson notebook as a script)
         run: uv run --locked pytest
       - name: labkit smoke eval
         if: ${{ matrix.project == 'labkit' }}

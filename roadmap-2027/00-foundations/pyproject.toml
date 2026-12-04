@@ -1,0 +1,21 @@
+[project]
+name = "00-foundations"
+version = "0.0.0"
+description = "ML Roadmap 2027 Block 0: foundations lessons as marimo notebooks (math recap M1-M4, lessons 0-2)."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "altair>=6.3.0",
+    "marimo>=0.26.1",
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+]
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = ["pytest>=8.3", "ruff>=0.8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

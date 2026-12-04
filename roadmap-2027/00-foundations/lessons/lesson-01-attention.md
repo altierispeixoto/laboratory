@@ -20,7 +20,7 @@ Attn(Q, K, V) = softmax(QKᵀ / √d_k + M) V
   - **Moderate logits:** gradient is largest.
   - **Huge logits:** p is nearly one-hot, J tends to 0, and the gradient vanishes. Only the winning key gets any learning signal.
 
-## Worked example (`lesson_01_attention.py`, a marimo notebook with Altair charts; from the repo root, open with `uvx --with numpy --with pandas --with altair marimo edit roadmap-2027/00-foundations/lessons/lesson_01_attention.py`)
+## Worked example (`lesson_01_attention.py`, a marimo notebook with Altair charts; open with `just lesson lesson_01_attention`)
 Averaged over rows that see 129 to 255 keys:
 
 | d_k | var(q·k) | entropy, scaled | entropy, unscaled | max p, unscaled |

@@ -13,6 +13,8 @@ This is an eval-first ML study plan for 2027, organised in scope-based blocks ra
 
 Target dates move when a block finishes early or late; the next block starts as soon as the previous one is done.
 
+**Side track:** [RL from scratch to drive the Donkey Car](rl-donkeycar/CURRICULUM.md), from tabular RL to SAC on a VAE latent ([`rl-donkeycar/`](rl-donkeycar/)).
+
 **On the radar** (not scheduled): temporal GNNs, KANs, and vision-language-action models.
 
 The progress log is in [`LOG.md`](LOG.md), with one dated entry per working session.
@@ -31,6 +33,7 @@ roadmap-2027/
   00-foundations/  lessons (Markdown + marimo notebooks), PREREQUISITES, MATH_RECAP, STAYING_ON_TRACK
   labkit/        shared eval harness, metrics registry, run metadata, subject-wise splits
   01-text2sql-agent/ 02-imu-har/ 03-vlm-labels/ 04-edge-serving/ 05-capstone-sensor-agent/
+  rl-donkeycar/  side track: RL curriculum for the Donkey Car (Markdown)
   data/          gitignored; default for $LAB_DATA
   runs/ mlruns/  gitignored; eval outputs and local MLflow store
 ```
